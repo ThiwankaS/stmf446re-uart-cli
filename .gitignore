@@ -1,0 +1,30 @@
+# Build outputs
+build/
+build-*/
+out/
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.d
+
+# CMake / Ninja
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+.ninja_deps
+.ninja_log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# IDEs / Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
