@@ -14,7 +14,7 @@ namespace drivers {
 
             void init() const noexcept {
                 mcu::RCC_AHB1ENR::bit_set(mcu::RCC_GPIOAEN);
-                static_cast<void>()mcu::RCC_AHB1ENR::read(); // Ensure clock is active before GPIO access
+                static_cast<void>(mcu::RCC_AHB1ENR::read()); // Ensure clock is active before GPIO access
                 mcu::GPIOA_MODER::bit_modify(kModeClear, kModeOut);
             }
 
