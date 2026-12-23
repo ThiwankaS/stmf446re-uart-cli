@@ -3,16 +3,16 @@
 #include "drivers/usart2.hpp"
 
 namespace {
-    drivers::USART2     g_usart {};
+    drivers::USART2     g_uart {};
     drivers::GPIOLED    g_led{};
-    app::CLIService     g_cli{g_usart, g_led};
+    app::CLIService     g_cli{g_uart, g_led};
 } // namespace
 
 // Overrides the weak alias in platform/startup_stm32f446retx.s
 extern "C" void USART2_IRQHandler() {
-    auto response = g_usart.read_byte();
+    auto response = g_uart.read_byte();
     if(response.has_value()) {
-        g_cli.on_rx_byte(response.value());
+        g_cli.on_rx_bytes(response.value());
     }
 }
 
@@ -20,7 +20,7 @@ int main() {
     
     // bring up hardware
     g_led.init();
-    g_usart.init();
+    g_uart.init();
 
     // 2. Checkpoint 1: send one polling line to verify BRR & VCP
     (void)g_cli.write_str("L,0,0\r\n");
