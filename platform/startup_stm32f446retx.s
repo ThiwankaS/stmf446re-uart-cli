@@ -53,7 +53,7 @@ LoopFillZerobss:
   bcc   FillZerobss
 
   /* Call C++ static/global constructors */
-  bl    __libc_init_array
+  /*bl    __libc_init_array -- no global C++ constructor */
 
   /* Jump to C++ main() */
   bl    main
