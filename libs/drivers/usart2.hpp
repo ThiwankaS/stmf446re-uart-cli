@@ -10,7 +10,7 @@ namespace drivers {
     class USART2 {
         public:
             // PCLK1 = 45 MHz, oversampling by 16: 45,000,000 / 115,200 = 390.625 -> 391 (0x0187)
-            static constexpr std::uint32_t kBrr115200 = 391U;
+            static constexpr std::uint32_t kBrr115200 = 139U;
 
             // clock enabling and configuring hardware 
             void init() const noexcept {
@@ -54,7 +54,7 @@ namespace drivers {
             }
 
             // byte transmitting - blocking (polling)
-            [[nodiscard]] core::Error<void, core::UartError> write_byte(std::uint8_t byte) const noexcept {
+            [[nodiscard]] core::Error<void, core::UARTError> write_byte(std::uint8_t byte) const noexcept {
                 /*
                     Waits in a tight loop until the TXE (Transmit Data Register Empty) bit 
                     in the Status Register (USART2_SR) becomes 1.
@@ -68,21 +68,21 @@ namespace drivers {
                 /*
                     return on success, just an "OK" status
                 */
-                return core::Error<void, core::UartError>::ok();
+                return core::Error<void, core::UARTError>::ok();
             }
 
             // byte receiving - non-blocking
-            [[nodiscard]] core::Error<std::uint8_t, core::UartError> read_byte() const noexcept {
+            [[nodiscard]] core::Error<std::uint8_t, core::UARTError> read_byte() const noexcept {
                 /*
                     Checks the RXNE (Read Data Register Not Empty) bit in the Status Register. 
                     If it is 0, no byte has arrived yet, so it immediately returns 
                     Error::fail(core::UartError::BufferEmpty)
                 */
                 if (!mcu::USART2_SR::bit_is_set(mcu::SR_RXNE)) {
-                    return core::Error<std::uint8_t, core::UartError>::fail(core::UartError::BufferEmpty);
+                    return core::Error<std::uint8_t, core::UARTError>::fail(core::UARTError::BufferEmpty);
                 }
                 // Reading DR clears RXNE in hardware
-                return core::Error<std::uint8_t, core::UartError>::ok(
+                return core::Error<std::uint8_t, core::UARTError>::ok(
                     /*
                         Reads the Data Register, reading DR on STM32 automatically clears the RXNE flag 
                         in hardware so you don't read the same byte twice. 
