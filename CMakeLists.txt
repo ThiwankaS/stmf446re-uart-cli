@@ -22,6 +22,7 @@ if(CMAKE_CROSSCOMPILING)
     add_executable(${PROJECT_NAME}.elf
         src/main.cpp
         platform/startup_stm32f446retx.s
+        platform/fault_handler.cpp
     )
 
     target_link_libraries(${PROJECT_NAME}.elf PRIVATE 
