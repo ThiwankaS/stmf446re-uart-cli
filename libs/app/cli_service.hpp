@@ -3,7 +3,7 @@
 #include "core/concepts.hpp"
 #include "core/error.hpp"
 #include <array>
-#include <cstdef>
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <string_view>
@@ -73,7 +73,7 @@ namespace app {
             }
 
             // Helper for polling TX
-            core::Error<void, core::UARTError> write_str(std::sting_view str) noexcept {
+            core::Error<void, core::UARTError> write_str(std::string_view str) noexcept {
                 for(char ch : str) {
                     auto response = uart_.write_byte(static_cast<std::uint8_t>(ch));
                     if(!response) {
