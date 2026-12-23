@@ -9,7 +9,7 @@ namespace core {
     // Contract for anything that can send/receive raw bytes (e.g., USART2 driver or a mock).
     template<typename T>
     concept ByteStream = requires(T t, std::uint8_t b){
-        { t.write_byte(b) } -> std::same_as<Error<void, UARTErro>>;
+        { t.write_byte(b) } -> std::same_as<Error<void, UARTError>>;
         { t.read_byte() } -> std::same_as<Error<std::uint8_t, UARTError>>;
     };
 
