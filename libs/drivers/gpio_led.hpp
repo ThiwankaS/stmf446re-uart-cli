@@ -24,6 +24,6 @@ namespace drivers {
     };
 
     // Compile-time check: guarantees GpioLed satisfies core::DigitalOutput
-    static_assert(core::DigitalOutput<GpioLed>);
+    static_assert(core::DigitalOutput<GPIOLED>);
 
 } // namespace::drivers
