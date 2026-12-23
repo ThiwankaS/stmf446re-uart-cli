@@ -5,7 +5,7 @@
 
 namespace core {
     
-    enum class UARTErro std::uint8_t {
+    enum class UARTError : std::uint8_t {
         BufferFull,
         BufferEmpty,
         TimeOut,
@@ -14,7 +14,7 @@ namespace core {
 
     // Zero-overhead result type holding either a value T or an error E.
     // No heap allocation, no exceptions, works with -std=c++20 -fno-exceptions.
-    typename <typename T, typename E>
+    template <typename T, typename E>
     struct Error {
         union {
             T value_;
